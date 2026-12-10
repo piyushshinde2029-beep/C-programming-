@@ -1,0 +1,139 @@
+1. Write a program using a structure to store the details of a student, including roll number, name, and marks in three subjects. Accept the input from the user, calculate the total and average of the marks, and display the student's details, total marks, and average marks.
+
+#include <stdio.h>
+
+struct Student {
+    int rollNo;
+    char name[50];
+    float m1, m2, m3;
+};
+
+int main() {
+    struct Student s;
+    float total, average;
+
+    printf("Enter Roll Number: ");
+    scanf("%d", &s.rollNo);
+
+    printf("Enter Name: ");
+    scanf(" %[^\n]", s.name);
+
+    printf("Enter marks in 3 subjects: ");
+    scanf("%f %f %f", &s.m1, &s.m2, &s.m3);
+
+    total = s.m1 + s.m2 + s.m3;
+    average = total / 3.0;
+
+    printf("\n--- Student Details ---\n");
+    printf("Roll Number : %d\n", s.rollNo);
+    printf("Name        : %s\n", s.name);
+    printf("Total Marks : %.2f\n", total);
+    printf("Average     : %.2f\n", average);
+
+    return 0;
+}
+
+OUTPUT
+Enter Roll Number: 101
+Enter Name: Aarav Sharma
+Enter marks in 3 subjects: 80 85 90
+--- Student Details ---
+Roll Number : 101
+Name        : Aarav Sharma
+Total Marks : 255.00
+Average     : 85.00
+
+
+2. Write a program to define a union containing an integer, a float, and a character, and demonstrate how memory is shared among its members.
+
+#include <stdio.h>
+
+union Data {
+    int i;
+    float f;
+    char c;
+};
+
+int main() {
+    union Data d;
+
+    printf("Size of union Data: %zu bytes\n\n", sizeof(d));
+
+    d.i = 65;
+    printf("After assigning int (65):\n");
+    printf("d.i = %d | d.c = %c\n\n", d.i, d.c);
+
+    d.f = 12.5;
+    printf("After assigning float (12.5):\n");
+    printf("d.f = %.2f | d.i (overwritten) = %d\n\n", d.f, d.i);
+
+    d.c = 'Z';
+    printf("After assigning char ('Z'):\n");
+    printf("d.c = %c | d.f (overwritten) = %.2f\n", d.c, d.f);
+
+    return 0;
+}
+
+OUTPUT
+Size of union Data: 4 bytes
+After assigning int (65):
+d.i = 65 | d.c = A
+After assigning float (12.5):
+d.f = 12.50 | d.i (overwritten) = 1095233536
+After assigning char ('Z'):
+d.c = Z | d.f (overwritten) = 12.50
+
+
+3. Write a program to accept two strings and perform operations using inbuilt functions (copy, reverse, length, compare, concatenate).
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char s1[100], s2[100], copyStr[100], concatStr[200];
+    int i, len1;
+
+    printf("Enter first string: ");
+    scanf("%s", s1);
+
+    printf("Enter second string: ");
+    scanf("%s", s2);
+
+    strcpy(copyStr, s1);
+    printf("\nCopied string: %s\n", copyStr);
+
+    len1 = strlen(s1);
+    printf("Reverse of first string: ");
+    for (i = len1 - 1; i >= 0; i--) {
+        printf("%c", s1[i]);
+    }
+    printf("\n");
+
+    printf("Length of first string: %zu\n", strlen(s1));
+    printf("Length of second string: %zu\n", strlen(s2));
+
+    int cmp = strcmp(s1, s2);
+    if (cmp == 0) {
+        printf("Comparison: Both strings are equal.\n");
+    } else if (cmp < 0) {
+        printf("Comparison: First string comes before second string.\n");
+    } else {
+        printf("Comparison: First string comes after second string.\n");
+    }
+
+    strcpy(concatStr, s1);
+    strcat(concatStr, s2);
+    printf("Concatenated string: %s\n", concatStr);
+
+    return 0;
+}
+
+OUTPUT
+Enter first string: Hello
+Enter second string: World
+Copied string: Hello
+Reverse of first string: olleH
+Length of first string: 5
+Length of second string: 5
+Comparison: First string comes before second string.
+Concatenated string: HelloWorld
